@@ -1,0 +1,12 @@
+{
+  "name": "png-object-splitter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser-local transparent PNG sprite sheet splitter",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node --check app.js && node --check detect.js"
+  },
+  "license": "MIT"
+}

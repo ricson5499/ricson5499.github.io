@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="本地自动识别、裁切和导出透明 PNG 素材。"><title>PNG Object Splitter</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="brand"><div class="logo">✂</div><div><h1>PNG Object Splitter</h1><p>Sprite Sheet 工作台</p></div></div><div class="privacy"><span></span> 本地处理 · 不上传图片</div></header>
+<main>
+<section class="intro"><div><h2>把一张图，拆成独立素材。</h2><p>自动识别透明 PNG 中的物体，调整裁切框，再批量导出。</p></div><button id="open" class="primary">＋ 选择 PNG</button><input type="file" id="file" accept="image/png,.png" hidden></section>
+<div class="workspace">
+<aside class="panel settings"><h3>识别与输出</h3><section><h4>自动识别</h4>
+<label for="merge">合并距离 <output id="mergeVal">12 px</output></label><input id="merge" type="range" min="0" max="100" value="12">
+<p class="hint">合并附近分离的小部件或特效。</p>
+<label for="alpha">透明阈值 <output id="alphaVal">8</output></label><input type="range" id="alpha" min="0" max="254" value="8">
+<label for="area">最小像素面积</label><input type="number" id="area" min="1" max="1000000" value="8">
+<button id="detect" class="secondary wide" disabled>重新识别</button></section>
+<section><h4>输出设置</h4><label for="padding">Padding <output id="paddingVal">8 px</output></label><input id="padding" type="range" min="0" max="128" value="8">
+<label for="size">统一输出尺寸</label><select id="size"><option value="0">原始裁切尺寸</option><option value="64">64 × 64</option><option value="128">128 × 128</option><option value="256">256 × 256</option><option value="512">512 × 512</option><option value="1024">1024 × 1024</option><option value="custom">自定义尺寸</option></select>
+<div class="custom" id="custom" hidden><input type="number" id="outW" min="1" max="4096" value="256" aria-label="输出宽度"><span>×</span><input type="number" id="outH" min="1" max="4096" value="256" aria-label="输出高度"></div>
+<label class="check"><input type="checkbox" id="upscale" checked> 允许放大小素材</label>
+<p class="hint">等比例缩放，居中保留透明背景。</p>
+<label for="prefix">文件名前缀</label><input id="prefix" type="text" value="sprite" maxlength="80"></section>
+<section id="coords" hidden><h4>选中裁切框</h4><div class="coords"><label>X<input id="x" type="number"></label><label>Y<input id="y" type="number"></label><label>W<input id="w" type="number" min="1"></label><label>H<input id="h" type="number" min="1"></label></div><button id="remove" class="danger wide">删除裁切框</button></section></aside>
+<section class="panel editor"><div class="panelhead"><div><h3>原始素材</h3><p id="meta">尚未选择图片</p></div><div class="toolbar"><button id="add" disabled>＋ 裁切框</button><button id="undo" disabled>撤销</button><button id="mergeSelected" disabled>合并选中</button></div></div>
+<div id="drop" class="viewport"><div id="empty" class="empty"><div class="upload-icon">▧</div><strong>拖放透明 PNG 到这里</strong><p>或选择文件开始自动识别</p><button id="browse" class="secondary">浏览文件</button><button id="demo" class="link">试用示例</button></div><div id="stage" hidden><canvas id="preview"></canvas></div></div>
+<div class="canvasfoot"><span id="status" role="status">等待图片</span><span>选中后拖动框或角点 · Shift 多选</span></div></section>
+</div>
+<section class="panel results"><div class="panelhead"><div><h3>输出预览 <span id="count" class="count">0</span></h3><p>点击素材可选中裁切框，单独保存或全部打包。</p></div><button id="zip" class="primary" disabled>↓ 导出全部 ZIP</button></div><div id="cards" class="cards"><div class="placeholder">识别后的素材会显示在这里。</div></div></section>
+</main><footer>PNG Object Splitter · 仅在浏览器中读取和处理图片</footer><script src="jszip.min.js"></script><script type="module" src="app.js"></script></body></html>
