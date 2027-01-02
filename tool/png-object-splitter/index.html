@@ -7,10 +7,10 @@
 <section class="intro"><div><h2>把一张图，拆成独立素材。</h2><p>自动识别透明 PNG 中的物体，调整裁切框，再批量导出。</p></div><button id="open" class="primary">＋ 选择 PNG</button><input type="file" id="file" accept="image/png,.png" hidden></section>
 <div class="workspace">
 <aside class="panel settings"><h3>识别与输出</h3><section><h4>自动识别</h4>
-<label for="merge">合并距离 <output id="mergeVal">12 px</output></label><input id="merge" type="range" min="0" max="100" value="12">
+<label for="merge">合并距离 <output id="mergeVal">0 px</output></label><input id="merge" type="range" min="0" max="100" value="0">
 <p class="hint">合并附近分离的小部件或特效。</p>
-<label for="alpha">透明阈值 <output id="alphaVal">8</output></label><input type="range" id="alpha" min="0" max="254" value="8">
-<label for="area">最小像素面积</label><input type="number" id="area" min="1" max="1000000" value="8">
+<label for="alpha">透明阈值 <output id="alphaVal">10</output></label><input type="range" id="alpha" min="0" max="254" value="10">
+<label for="area">最小像素面积</label><input type="number" id="area" min="1" max="1000000" value="1">
 <button id="detect" class="secondary wide" disabled>重新识别</button></section>
 <section><h4>输出设置</h4><label for="padding">Padding <output id="paddingVal">8 px</output></label><input id="padding" type="range" min="0" max="128" value="8">
 <label for="size">统一输出尺寸</label><select id="size"><option value="0">原始裁切尺寸</option><option value="64">64 × 64</option><option value="128">128 × 128</option><option value="256">256 × 256</option><option value="512">512 × 512</option><option value="1024">1024 × 1024</option><option value="custom">自定义尺寸</option></select>
